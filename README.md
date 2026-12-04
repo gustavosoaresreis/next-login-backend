@@ -76,7 +76,7 @@ As consultas da tabela `users` ficam em `lib/users.ts`, e o hash de senha e o to
 - Já o cadastro avisa quando o e-mail tem conta. É uma escolha de usabilidade, e significa que dá para descobrir pelo cadastro se um e-mail está cadastrado.
 - Cada consulta abre e fecha a própria conexão, sem pool: na Vercel cada instância da função teria o próprio pool, e o plano grátis de MySQL da Clever Cloud, onde o banco está, aceita só 5 conexões ao mesmo tempo.
 - A conexão com o banco na Clever Cloud é criptografada, mas o certificado não é conferido: o servidor usa o certificado autoassinado que o próprio MySQL gera. Num projeto de verdade eu usaria um banco com certificado verificável.
-- Não há CORS habilitado: o navegador nunca chama esta API, quem chama é o servidor do frontend.
+- As rotas `/api` não liberam CORS: o navegador nunca chama esta API, quem chama é o servidor do frontend.
 
 ## Próximos passos
 
