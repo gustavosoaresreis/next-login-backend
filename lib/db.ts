@@ -18,6 +18,9 @@ export const connectionOptions = {
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   ssl,
+  // Desiste de conectar depois de 5 s. O front espera a API por até 10 s, então ainda dá
+  // tempo de a API responder com erro, em vez de o front desistir no meio de um cadastro.
+  connectTimeout: 5_000,
   // Sem SSL, o login do MySQL 8 (caching_sha2_password) precisa buscar a chave pública
   // do servidor. Só libero isso com o banco na mesma máquina, onde não há rede no meio
   // para alguém trocar a chave.

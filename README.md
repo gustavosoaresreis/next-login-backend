@@ -55,8 +55,8 @@ database/schema.sql              estrutura da tabela
 scripts/setup-db.ts              cria a tabela (npm run db:setup)
 ```
 
-Os `route.ts` cuidam só do HTTP: ler a requisição, validar e montar a resposta.
-O SQL fica em `lib/users.ts` e o que é de segurança fica em `lib/auth.ts`.
+Os `route.ts` cuidam do HTTP: ler a requisição, validar e montar a resposta.
+As consultas da tabela `users` ficam em `lib/users.ts`, e o hash de senha e o token ficam em `lib/auth.ts`.
 
 ## Decisões
 
