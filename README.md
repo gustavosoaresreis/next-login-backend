@@ -3,6 +3,8 @@
 API de cadastro e login feita com Next.js (Route Handlers) e MySQL.
 As telas ficam em outro repositório: [next-login-frontend](https://github.com/gustavosoaresreis/next-login-frontend).
 
+**No ar:** https://next-login-backend.vercel.app (para usar o sistema, abra as telas em https://next-login-frontend.vercel.app).
+
 ## Endpoints
 
 | Método | Rota | O que faz |
@@ -37,6 +39,12 @@ curl -X POST http://localhost:3001/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{"name":"Maria","email":"maria@exemplo.com","password":"senha-forte-123"}'
 ```
+
+## Deploy
+
+A API está na Vercel e o banco é um MySQL 8 no plano gratuito da Clever Cloud. As variáveis da tabela
+do fim deste arquivo ficam nas configurações do projeto na Vercel, com `DB_SSL=true`. A tabela `users`
+foi criada com o mesmo `scripts/setup-db.ts`, apontando para esse banco. Cada push na `main` publica uma versão nova.
 
 ## Organização
 
