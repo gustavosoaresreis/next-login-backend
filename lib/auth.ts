@@ -28,7 +28,6 @@ export function hashPassword(password: string) {
   return bcrypt.hash(password, BCRYPT_ROUNDS);
 }
 
-// hash fica undefined quando o e-mail não existe (ver DUMMY_HASH).
 export function verifyPassword(password: string, hash: string | undefined) {
   return bcrypt.compare(password, hash ?? DUMMY_HASH);
 }
@@ -49,6 +48,8 @@ export async function getUserIdFromRequest(request: Request) {
   // O nome do esquema não diferencia maiúsculas: "Bearer" e "bearer" valem igual.
   if (scheme?.toLowerCase() !== "bearer" || !token) return null;
 
+  // Fica fora do try de propósito: se faltar o JWT_SECRET, a API tem que falhar com erro 500,
+  // e não responder 401 para todo mundo como se os tokens fossem inválidos.
   const secret = getSecret();
 
   try {

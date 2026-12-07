@@ -11,7 +11,7 @@ const isLocalDatabase = host === "localhost" || host === "127.0.0.1";
 // Sem DB_SSL, como no MySQL instalado na própria máquina, conecta sem SSL.
 const ssl = process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : undefined;
 
-export const connectionOptions = {
+const connectionOptions = {
   host,
   port: Number(process.env.DB_PORT) || 3306,
   user: process.env.DB_USER,

@@ -58,17 +58,9 @@ export async function createUser(name: string, email: string, passwordHash: stri
     return result.insertId;
   } catch (error) {
     // Um SELECT antes do INSERT não resolveria: dois cadastros ao mesmo tempo passariam os dois
-    // pelo SELECT. Quem garante o e-mail único é o índice UNIQUE da tabela, que recusa o segundo.
-    if (isDuplicateEntry(error)) return null;
+    // pelo SELECT. Quem garante o e-mail único é o índice UNIQUE da tabela, que recusa o segundo
+    // com o erro ER_DUP_ENTRY.
+    if (error instanceof Error && "code" in error && error.code === "ER_DUP_ENTRY") return null;
     throw error;
   }
-}
-
-function isDuplicateEntry(error: unknown) {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    error.code === "ER_DUP_ENTRY"
-  );
 }
