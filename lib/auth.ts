@@ -10,7 +10,7 @@ const BCRYPT_ROUNDS = 10;
 // tempo de uma senha errada. Sem isso, a resposta mais rápida entregaria que o e-mail não existe.
 const DUMMY_HASH = "$2b$10$66uWkTijn4Cy55KiwlzfXOQ.60Dzhp.PKPJ2dpQQnaE19ZjwTqMLi";
 
-// O token vale 8 horas. A API devolve esse valor no login (expiresIn)
+// O token vale 8 horas. A API devolve esse valor no login e no cadastro (expiresIn)
 // para o front usar a mesma validade no cookie.
 export const TOKEN_TTL_SECONDS = 8 * 60 * 60;
 

@@ -9,7 +9,7 @@ As telas ficam em outro repositório: [next-login-frontend](https://github.com/g
 
 | Método | Rota | O que faz |
 | --- | --- | --- |
-| POST | `/api/auth/register` | Cria a conta. Corpo: `{ name, email, password }` |
+| POST | `/api/auth/register` | Cria a conta e já devolve `{ token, expiresIn, user }`, como o login. Corpo: `{ name, email, password }` |
 | POST | `/api/auth/login` | Confere e-mail e senha e devolve `{ token, expiresIn, user }` |
 | GET | `/api/auth/me` | Dados de quem está logado. Header `Authorization: Bearer <token>` |
 | GET | `/api/health` | Confere se a API consegue falar com o banco |
@@ -69,7 +69,7 @@ As consultas da tabela `users` ficam em `lib/users.ts`, e o hash de senha e o to
 ## Decisões
 
 - A senha é guardada só como hash bcrypt. O bcrypt considera no máximo 72 bytes, então a validação recusa senhas maiores em vez de cortar sem avisar.
-- O token é um JWT (HS256) que vale 8 horas e leva só o id do usuário. O login devolve `expiresIn` para o front usar a mesma validade no cookie.
+- O token é um JWT (HS256) que vale 8 horas e leva só o id do usuário. O login e o cadastro devolvem `expiresIn` para o front usar a mesma validade no cookie.
 - Quem garante o e-mail único é o índice `UNIQUE` da tabela. Um SELECT antes do INSERT não resolveria dois cadastros ao mesmo tempo (os dois veriam o e-mail livre), por isso o cadastro só faz o INSERT e trata o erro de duplicado com 409.
 - Todas as consultas usam parâmetros (`?`), nunca valores concatenados no SQL.
 - O login responde com a mesma mensagem e no mesmo tempo para e-mail inexistente e para senha errada: quando o e-mail não existe, a senha é comparada com um hash qualquer.

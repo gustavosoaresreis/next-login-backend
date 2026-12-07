@@ -1,10 +1,11 @@
-import { hashPassword } from "@/lib/auth";
+import { createToken, hashPassword, TOKEN_TTL_SECONDS } from "@/lib/auth";
 import { errorResponse, readJson } from "@/lib/http";
 import { createUser } from "@/lib/users";
 import { fieldErrors, registerSchema } from "@/lib/validation";
 
 // POST /api/auth/register
 // Corpo: { "name": "...", "email": "...", "password": "..." }
+// Resposta: { token, expiresIn (segundos), user }, igual ao login: quem se cadastra já sai logado.
 export async function POST(request: Request) {
   const parsed = registerSchema.safeParse(await readJson(request));
   if (!parsed.success) {
@@ -20,5 +21,10 @@ export async function POST(request: Request) {
     });
   }
 
-  return Response.json({ user: { id: userId, name, email } }, { status: 201 });
+  const token = await createToken(userId);
+
+  return Response.json(
+    { token, expiresIn: TOKEN_TTL_SECONDS, user: { id: userId, name, email } },
+    { status: 201 },
+  );
 }
